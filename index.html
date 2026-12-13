@@ -339,7 +339,7 @@ footer a{color:#F4E4B0; font-weight:700}
 </main>
 <footer>
   <p>Starring the very real inmates of <a href="#" id="footlink" target="_blank" rel="noopener">Last Chance Ranch</a> — Department of Pawctions</p>
-  <p>Not remotely scientific. The inmates, however, are 100% real and 100% eligible for parole.</p>
+  <p>Not remotely scientific. The inmates are 100% real. Some have already made parole.</p>
 </footer>
 <script>
 /* ===== Pawtner in Crime — data layer ===== */
@@ -367,14 +367,13 @@ const DOGS = {
       "In custody he has been a model inmate — <strong>gets along with dogs, gets along with cats</strong>, guards nothing but the doorway. He is still perfecting his house training and pulls a little on leash for the first block, then settles in like the pro he is. He doesn't need perfection. He needs <strong>a patient human and a soft place to land.</strong> He's had enough hard landings.",
       "<strong>Booked 05/28/24.</strong> He has served his time. <span class='rec'>(PAROLE) is strongly recommended.</span>"],
     conditions:"Patient home willing to finish house training. Home-to-home adoption — keeps this inmate out of the shelter system." },
-  blu: { num:"34", name:"Blue", aka:"Bleu", rank:"The Blue-Eyed Bandit · Yard Boss",
-    breed:"Catahoula Leopard Dog / mixed breed", sex:"Neutered male", age:"Approx. 2+ years", weight:"52.5 lbs", status:"General Population — Maximum Security Snuggles Unit",
+  blu: { num:"34", name:"Blue", adopted:true, aka:"Bleu", rank:"The Blue-Eyed Bandit · Yard Boss",
+    breed:"Catahoula Leopard Dog / mixed breed", sex:"Neutered male", age:"Approx. 2+ years", weight:"52.5 lbs", status:"Paroled · Adopted November 3, 2026",
     report:["Very social","People friendly","Dog friendly","Loves to play and run"],
     notes:[
-      "Inmate #34 is wanted in at least three counties for the same offense: <strong>making eye contact.</strong> Those eyes are <strong>ice-blue</strong>, they are legally a weapon, and Blue deploys them on every guard, volunteer, and visitor who comes down the row. Nobody has finished a shift without giving him a belly rub. Nobody.",
-      "Blue is serving time for circumstances beyond his control. Despite his past, he has proven to be a model inmate — <strong>very social, friendly with people and dogs</strong>, and a full-tilt believer that every yard time is the best day of his life. He runs like he's being paid per lap.",
-      "He's ready for early release into a committed home with <strong>structure, exercise</strong>, and a couch he's technically not allowed on. <span class='rec'>(PAROLE) is recommended.</span>"],
-    conditions:"Approved adopter willing to provide structure, exercise, and a lifelong commitment." },
+      "The Blue-Eyed Bandit had one move. He made eye contact. Nobody finished a shift at the Ranch without giving him a belly rub. Nobody.",
+      "On November 3, 2026, Blue made parole. <strong>He was adopted!</strong> He’s still your pawtner in crime. He just works from home now."],
+    profile:"https://lcr-animal-records.onrender.com/dogs/blue" },
   isa: { num:"35", name:"Isaiah", aka:"", rank:"Snuggle Officer",
     breed:"Labrador Retriever", sex:"Neutered male", age:"1½ years", weight:"51 lbs", status:"General Population — Maximum Security Snuggles Unit",
     link:"https://www.petfinder.com/dog/isaiah-9b60422f-254a-4c12-821f-5e2764afc673/sc/aiken/last-chance-ranch-of-south-carolina-sc10004/details/",
@@ -518,10 +517,10 @@ function showIntro(){
     <div class="filehead slamin">Inmate File</div>
     <p class="hook"><strong><span class="line">Bonnie had Clyde.</span> <span class="line">Thelma had Louise.</span> <span class="line">Butch had Sundance.</span></strong></p>
     <h1 class="title slamin">Who's your <em>pawtner</em> in crime?</h1>
-    <p class="lede tw">${QUESTIONS.length === 8 ? "Eight" : QUESTIONS.length} questions. ${["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"][nCells] || nCells} very real inmates doing time at Last Chance Ranch for circumstances beyond their control. Get booked, find out what <em>you're</em> in for, and meet the one who'd take the fall for you.</p>
+    <p class="lede tw">${QUESTIONS.length === 8 ? "Eight" : QUESTIONS.length} questions. ${["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"][nCells] || nCells} very real dogs from Last Chance Ranch. Get booked, find out what <em>you're</em> in for, and meet the one who'd take the fall for you.</p>
     <div class="cells" aria-hidden="true">${cells}</div>
     <button class="btn primary land" onclick="showQuestion(0)">Book me 🚨</button>
-    <p class="fineprint later" data-step="fine">Takes about a minute. Zero science. One hundred percent real dogs, all eligible for parole.</p>
+    <p class="fineprint later" data-step="fine">Takes about a minute. Zero science. One hundred percent real dogs.</p>
   `, "intro");
   runIntroSequence(nCells);
 }
@@ -667,7 +666,7 @@ function showResult(fixedKey){
     const o = DOGS[k];
     return `<button class="inmate" onclick="showDog('${k}')" title="View ${o.name}'s file">
       <span class="thumb"><i>🐕</i><img src="${MUGS[k] || ""}" alt="" loading="lazy" onerror="this.remove()"><em>#${o.num || "??"}</em></span>
-      <span>${o.name}</span></button>`;
+      <span>${o.name}${o.adopted ? " · Adopted" : ""}</span></button>`;
   }).join("");
   const displayName = d.pair ? `${d.name} &amp; ${d.pair.name}` : d.name;
   const numLine = d.pair ? `Inmates #${d.num} &amp; #${d.pair.num}` : (d.num ? `Inmate #${d.num}` : "Inmate #pending");
@@ -683,7 +682,7 @@ function showResult(fixedKey){
         <span class="tw">Booking complete. You are hereby charged with</span>
         <b class="tw">${CHARGES[charge]}</b>
       </div>
-      <div class="wanted later" data-step="1"><span class="stamp lg slam">Wanted</span><small>for a better life — together</small></div>
+      <div class="wanted later" data-step="1"><span class="stamp lg slam">${d.adopted ? "Paroled" : "Wanted"}</span><small>${d.adopted ? "Adopted" : "for a better life — together"}</small></div>
       <h1 class="title tw" style="text-align:center">Your pawtner in crime is <em>${displayName}</em></h1>
       <div class="mugwrap">
         <div class="later" data-step="2">${mugshot(key, d)}</div>
@@ -710,18 +709,24 @@ function showResult(fixedKey){
         <div class="notes">${notes.replace(/<p>/g, '<p class="tw">')}</div>
       </div>
       <div class="parole later" data-step="6">
+        ${d.adopted ? `
+        <h3>Parole granted</h3>
+        <p>${d.name} has already found a home. Meet the dogs and cats still waiting for theirs.</p>` : `
         <h3>Parole Eligibility</h3>
         <p>Approved adopter willing to provide structure, exercise, and a lifelong commitment.</p>
-        <p class="cond"><strong>Conditions of parole:</strong> ${d.conditions}</p>
+        <p class="cond"><strong>Conditions of parole:</strong> ${d.conditions}</p>`}
       </div>
       <div class="ctas later" data-step="7">
+        ${d.adopted ? `
+        <a class="btn primary" href="https://lastchanceranchsc.com/dogs/index.html" target="_blank" rel="noopener">Meet adoptable pets</a>
+        <a class="btn secondary" href="${d.profile}" target="_blank" rel="noopener">View ${d.name}’s file</a>` : `
         <p class="lock">🔒 Help <b>${displayName}</b> break free from the system and start a new life</p>
         <a class="btn primary" href="${LINKS.apply}" target="_blank" rel="noopener" onclick="track('apply_click','${key}')">Apply for Parole Today</a>
         ${d.link ? `<a class="btn secondary" href="${d.link}" target="_blank" rel="noopener">${d.pair ? "Their" : (d.sex && d.sex.toLowerCase().includes("female") ? "Her" : "His")} file & video on Petfinder 🎬</a>` : ""}
         <div class="btnrow">
           <a class="btn secondary" href="${LINKS.donate}" target="_blank" rel="noopener">Post Bail 💵</a>
           <a class="btn secondary" href="${LINKS.foster}" target="_blank" rel="noopener">Foster (Halfway House)</a>
-        </div>
+        </div>`}
         <div class="btnrow">
           <button class="btn fb" onclick="shareFB('${key}')">Share on Facebook 📣</button>
         </div>
@@ -731,7 +736,7 @@ function showResult(fixedKey){
         </div>
       </div>
       <div class="block later" data-step="8">
-        <p class="blocklabel">The rest of the cell block — all real, all awaiting parole</p>
+        <p class="blocklabel">The rest of the cell block</p>
         <div class="blockgrid">${others}</div>
       </div>
       <div class="visit later" data-step="8">
@@ -944,7 +949,7 @@ function shareResult(key, charge){
   track("share_other", key);
   const d = DOGS[key];
   const name = d.pair ? `${d.name} & ${d.pair.name}` : d.name;
-  const text = `Bonnie had Clyde. I've got ${name}, Inmate #${d.num || "??"} — and I'm in for ${CHARGES[charge]}. 🚨🐾 Every one of these inmates is real and awaiting parole at Last Chance Ranch. Who's your pawtner in crime?`;
+  const text = `Bonnie had Clyde. I've got ${name}, Inmate #${d.num || "??"} — and I'm in for ${CHARGES[charge]}. 🚨🐾 ${d.adopted ? d.name + " has been adopted!" : "Meet the dogs of Last Chance Ranch."} Who's your pawtner in crime?`;
   const url = shareUrl(key);
   if (navigator.share) navigator.share({ title: "Who's Your Pawtner in Crime?", text, url }).catch(() => {});
   else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(() => toast("Copied — paste it anywhere 🚨"));
